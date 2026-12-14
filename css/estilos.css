@@ -1,0 +1,225 @@
+/* =========================================================
+   ZALAMERO · Hoja de estilos
+   Colores y letras tomados de la identidad del cliente:
+   piedra clara, verde oliva, marca fina con remates y
+   etiquetas en mayúsculas de máquina de escribir.
+   ========================================================= */
+
+/* ---------- 1. Variables de marca (cámbialas aquí y cambia toda la web) ---------- */
+:root {
+  --piedra: #e6e4d8;        /* fondo principal, como la etiqueta */
+  --piedra-clara: #efeee6;  /* fondo de secciones alternas */
+  --oliva: #575021;         /* verde oliva de las historias */
+  --oliva-oscuro: #3f3a16;  /* pie y botones al pasar el ratón */
+  --tinta: #4a4219;         /* texto sobre piedra */
+  --crema: #efe9cf;         /* texto sobre oliva */
+  --linea: #cfccb9;         /* bordes finos */
+
+  --letra-marca: "Italiana", "Cormorant Garamond", serif;
+  --letra-texto: "Cormorant Garamond", Georgia, serif;
+  --letra-etiqueta: "IBM Plex Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background: var(--piedra);
+  color: var(--tinta);
+  font: 400 20px/1.55 var(--letra-texto);
+  overflow-x: clip;
+  /* textura de papel muy suave */
+  background-image: radial-gradient(rgb(0 0 0 / .035) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 500; line-height: 1.05; margin: 0 0 .4em; text-wrap: balance; }
+h2 { font-size: clamp(36px, 5vw, 56px); }
+h3 { font-size: 26px; }
+p { margin: 0 0 1em; max-width: 62ch; }
+
+.etiqueta {
+  font: 500 13px/1.4 var(--letra-etiqueta);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  margin-bottom: 18px;
+}
+.entrada { font-size: 23px; }
+.contenedor { max-width: 1200px; margin: 0 auto; }
+.seccion { padding: clamp(60px, 9vw, 120px) max(5vw, 18px); }
+.seccion-clara { background: var(--piedra-clara); }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 28px;
+  border: 1px solid var(--oliva); border-radius: 0;
+  background: var(--oliva); color: var(--crema);
+  font: 500 13px var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .14em;
+  text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.boton:hover { background: var(--oliva-oscuro); }
+.boton-claro { background: transparent; color: var(--crema); border-color: var(--crema); }
+.boton-claro:hover { background: var(--crema); color: var(--oliva-oscuro); }
+.boton-ancho { width: 100%; }
+:focus-visible { outline: 2px solid var(--oliva); outline-offset: 3px; }
+
+/* ---------- 3. Menú ---------- */
+.menu {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px;
+  padding: 12px max(5vw, 18px);
+  background: rgb(230 228 216 / .92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--linea);
+  font: 500 13px var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .14em;
+}
+.menu-logo { font: 400 26px var(--letra-marca); letter-spacing: .06em; text-decoration: none; margin-right: auto; }
+.menu-enlaces { display: flex; gap: 26px; }
+.menu-enlaces a { text-decoration: none; padding: 12px 0; }
+.menu-enlaces a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.menu-carrito, .menu-abrir {
+  min-height: 44px; padding: 0 16px; border: 1px solid var(--tinta); background: none; color: inherit;
+  font: inherit; text-transform: inherit; letter-spacing: inherit; cursor: pointer;
+}
+.menu-carrito span { display: inline-block; min-width: 22px; margin-left: 6px; background: var(--oliva); color: var(--crema); }
+.menu-abrir { display: none; }
+
+/* ---------- 4. Portada ---------- */
+.portada {
+  position: relative; overflow: hidden;
+  min-height: calc(100vh - 70px);
+  display: grid; grid-template-rows: 1fr auto;
+  padding: 40px max(5vw, 18px) 32px;
+}
+.adorno-fondo {
+  position: absolute; top: -60px; right: -60px;
+  width: min(48vw, 460px); height: auto;
+  color: var(--tinta); opacity: .12;
+}
+.portada-centro { display: grid; justify-items: center; align-content: center; text-align: center; gap: 22px; }
+.marca {
+  font: 400 clamp(64px, 13vw, 170px)/1 var(--letra-marca);
+  text-transform: uppercase; letter-spacing: .02em; margin: 0;
+}
+.logo-img { width: min(80vw, 760px); }
+.sello { width: 64px; height: 64px; color: var(--oliva); animation: aparecer 1.2s ease-out both; }
+.portada .etiqueta { font-size: 15px; letter-spacing: .2em; margin: 0; }
+.portada-pie {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+  font: 400 13px/1.5 var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .08em;
+}
+.portada-pie span:last-child { text-align: right; }
+@keyframes aparecer { from { opacity: 0; transform: scale(.8); } }
+
+/* ---------- 5. Banda oliva con foto ---------- */
+.banda-oliva {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--oliva); color: var(--crema);
+}
+.banda-texto { padding: clamp(48px, 8vw, 110px) max(5vw, 18px); align-self: end; }
+.banda-texto h2 { font-family: var(--letra-etiqueta); font-weight: 400; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(30px, 4vw, 48px); }
+
+/* Fotos con la rejilla fina que usa la marca en sus historias */
+.foto {
+  min-height: 520px;
+  background-color: var(--oliva-oscuro);
+  background-size: cover; background-position: center;
+  position: relative;
+}
+.foto::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(rgb(87 80 33 / .35), rgb(87 80 33 / .35)),
+    repeating-linear-gradient(90deg, rgb(239 233 207 / .35) 0 1px, transparent 1px 25%),
+    repeating-linear-gradient(0deg, rgb(239 233 207 / .35) 0 1px, transparent 1px 16.66%);
+}
+/* Pon tus fotos en la carpeta img con estos nombres */
+.foto-olivar { background-image: url("../img/olivar.jpg"); }
+
+/* ---------- 6. Origen ---------- */
+.dos-columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 90px); }
+.pasos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+.pasos li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--linea); }
+.pasos .cuando { font: 500 12px/1.5 var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .12em; padding-top: 6px; }
+.pasos h3 { margin-bottom: 6px; }
+.pasos p { margin: 0; }
+
+/* ---------- 7. La familia ---------- */
+.personas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; margin-top: 40px; }
+.persona .foto { min-height: 380px; margin-bottom: 20px; }
+.persona .rol { font: 500 12px var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 10px; }
+
+/* ---------- 8. Tienda ---------- */
+.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 28px; margin-top: 40px; }
+.producto { display: flex; flex-direction: column; border: 1px solid var(--linea); background: var(--piedra-clara); }
+.producto-imagen { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--oliva); }
+.producto-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.producto-imagen svg { height: 70%; width: auto; }
+.producto-cuerpo { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.producto-cuerpo h3 { margin: 0; }
+.producto-formato { font: 400 12px var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .12em; }
+.producto-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 12px; }
+.precio { font-size: 30px; font-weight: 500; white-space: nowrap; }
+.aviso { margin-top: 28px; padding: 14px 18px; border: 1px dashed var(--tinta); font: 400 13px/1.6 var(--letra-etiqueta); }
+
+/* ---------- 9. Pie y formulario ---------- */
+.pie { background: var(--oliva-oscuro); color: var(--crema); padding: 80px max(5vw, 18px) 30px; }
+.pie-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px; }
+.pie-marca { font: 400 48px/1 var(--letra-marca); text-transform: uppercase; margin-bottom: 14px; }
+.pie p { margin: 0 0 .3em; }
+.formulario { display: grid; gap: 12px; }
+.formulario label { display: grid; gap: 4px; font: 500 12px var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .12em; }
+.formulario input, .formulario textarea {
+  width: 100%; padding: 12px; font: 400 17px var(--letra-texto);
+  background: transparent; color: var(--crema); border: 1px solid rgb(239 233 207 / .5);
+}
+.formulario-estado { font: 400 13px var(--letra-etiqueta); }
+.pie-legal {
+  display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 60px; padding-top: 20px;
+  border-top: 1px solid rgb(239 233 207 / .2);
+  font: 400 12px var(--letra-etiqueta); text-transform: uppercase; letter-spacing: .1em;
+}
+.pie-legal a { text-decoration: none; }
+
+/* ---------- 10. Carrito ---------- */
+.carrito { position: fixed; inset: 0; z-index: 50; display: none; }
+.carrito.abierto { display: block; }
+.carrito-fondo { position: absolute; inset: 0; background: rgb(30 28 10 / .5); }
+.carrito-panel {
+  position: absolute; top: 0; right: 0; height: 100%; width: min(420px, 100%);
+  display: flex; flex-direction: column; padding: 24px;
+  background: var(--piedra); animation: entrar .25s ease-out;
+}
+@keyframes entrar { from { transform: translateX(40px); opacity: .5; } }
+.carrito-cabecera { display: flex; justify-content: space-between; align-items: center; }
+.carrito-cerrar { width: 44px; height: 44px; border: 1px solid var(--tinta); background: none; color: inherit; font-size: 22px; cursor: pointer; }
+.carrito-lineas { flex: 1; overflow: auto; margin: 16px 0; }
+.linea { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.linea small { font: 400 12px var(--letra-etiqueta); }
+.cantidad { display: flex; align-items: center; gap: 10px; }
+.cantidad button { width: 36px; height: 36px; border: 1px solid var(--tinta); background: none; color: inherit; font-size: 18px; cursor: pointer; }
+.carrito-total { display: flex; justify-content: space-between; font-size: 26px; padding: 12px 0; }
+.carrito-vacio { padding: 40px 0; text-align: center; font: 400 13px var(--letra-etiqueta); text-transform: uppercase; }
+.carrito-mensaje { font: 400 13px/1.5 var(--letra-etiqueta); margin-top: 12px; }
+
+/* ---------- 11. Móvil ---------- */
+@media (max-width: 760px) {
+  body { font-size: 18px; }
+  .menu-abrir { display: inline-block; }
+  .menu-enlaces { display: none; width: 100%; flex-direction: column; gap: 0; order: 5; }
+  .menu-enlaces.abierto { display: flex; }
+  .portada-pie { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portada-pie span:nth-child(even) { text-align: right; }
+  .banda-oliva, .dos-columnas { grid-template-columns: minmax(0, 1fr); }
+  .foto { min-height: 380px; }
+  .pasos li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}

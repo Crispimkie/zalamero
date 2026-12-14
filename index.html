@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zalamero · Aceite de tierra y tiempo</title>
+  <meta name="description" content="Zalamero, aceite de oliva virgen extra premium. Conoce nuestro origen, a la familia que lo hace y compra online.">
+
+  <!-- Fuentes de Google: Italiana (marca), Cormorant Garamond (textos) e IBM Plex Mono (etiquetas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Italiana&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ============ MENÚ ============ -->
+  <nav class="menu" aria-label="Principal">
+    <a href="#inicio" class="menu-logo">Zalamero</a>
+    <button class="menu-abrir" id="menuAbrir" aria-expanded="false" aria-controls="menuEnlaces">Menú</button>
+    <div class="menu-enlaces" id="menuEnlaces">
+      <a href="#origen">Origen</a>
+      <a href="#familia">La familia</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <button class="menu-carrito" id="abrirCarrito" aria-label="Abrir carrito">Carrito <span id="contador">0</span></button>
+  </nav>
+
+  <!-- ============ PORTADA (como la etiqueta del cliente) ============ -->
+  <header class="portada" id="inicio">
+    <svg class="adorno-fondo" viewBox="0 0 200 200" aria-hidden="true"><use href="#adorno"/></svg>
+
+    <div class="portada-centro">
+      <!-- Si tienes el logo en archivo, sustituye el h1 por:
+           <h1><img src="img/logo.svg" alt="Zalamero" class="logo-img"></h1> -->
+      <h1 class="marca">Zalamero</h1>
+      <svg class="sello" viewBox="0 0 200 200" aria-hidden="true"><use href="#adorno"/></svg>
+      <p class="etiqueta">Aceite de tierra y tiempo</p>
+      <a href="#tienda" class="boton">Comprar aceite</a>
+    </div>
+
+    <div class="portada-pie">
+      <span>AOVE<br>Premium</span>
+      <span>Cosecha<br>2026 / 2027</span>
+      <span>Origen<br>Zalamero</span>
+      <span>origenzalamero<br>.com</span>
+    </div>
+  </header>
+
+  <!-- ============ CRECIENDO ENTRE OLIVOS ============ -->
+  <section class="banda-oliva">
+    <div class="foto foto-olivar" role="img" aria-label="Recogida de aceitunas en el olivar"></div>
+    <div class="banda-texto">
+      <p class="etiqueta">Lanzamiento</p>
+      <h2>Creciendo entre olivos</h2>
+      <p>Zalamero nace de una familia que ha crecido entre olivos. Cada botella guarda el trabajo de varias generaciones y el carácter de una tierra que conocemos de memoria.</p>
+    </div>
+  </section>
+
+  <!-- ============ ORIGEN ============ -->
+  <section class="seccion" id="origen">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="etiqueta">01 · Origen</p>
+        <h2>De la tierra, con tiempo</h2>
+        <p class="entrada">Nuestro aceite nace de olivos cuidados a mano y de una cosecha temprana, cuando la aceituna aún está verde y da menos cantidad, pero mucho más sabor.</p>
+        <p>Llevamos la aceituna al molino el mismo día para extraer el aceite en frío y conservar todos sus aromas. Sin prisas, como se ha hecho siempre.</p>
+      </div>
+      <ol class="pasos" id="pasos"><!-- Lo rellena js/tienda.js --></ol>
+    </div>
+  </section>
+
+  <!-- ============ LA FAMILIA ============ -->
+  <section class="seccion seccion-clara" id="familia">
+    <div class="contenedor">
+      <p class="etiqueta">02 · La familia</p>
+      <h2>Quiénes hacen Zalamero</h2>
+      <p class="entrada">Detrás de cada botella hay nombres propios.</p>
+      <div class="personas" id="personas"><!-- Lo rellena js/tienda.js --></div>
+    </div>
+  </section>
+
+  <!-- ============ TIENDA ============ -->
+  <section class="seccion" id="tienda">
+    <div class="contenedor">
+      <p class="etiqueta">03 · Tienda</p>
+      <h2>Nuestro aceite</h2>
+      <p class="entrada">Envío a península en 48–72 h. Envío gratis a partir de 40 €.</p>
+      <div class="productos" id="productos"><!-- Lo rellena js/tienda.js --></div>
+      <p class="aviso" id="avisoTienda">Modo demostración: el carrito funciona, pero el pago real se activa al conectar Shopify (ver CONFIGURACIÓN en js/tienda.js).</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <footer class="pie" id="contacto">
+    <div class="contenedor pie-rejilla">
+      <div>
+        <p class="pie-marca">Zalamero</p>
+        <p class="etiqueta">Aceite de tierra y tiempo</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p>hola@origenzalamero.com</p>
+        <p>+34 600 000 000</p>
+        <p>Instagram: @zalamero</p>
+      </div>
+      <form class="formulario" id="formulario" name="contacto" method="POST" data-netlify="true">
+        <h3>Escríbenos</h3>
+        <input type="hidden" name="form-name" value="contacto">
+        <label>Nombre <input type="text" name="nombre" required autocomplete="name"></label>
+        <label>Correo <input type="email" name="correo" required autocomplete="email"></label>
+        <label>Mensaje <textarea name="mensaje" rows="3" required></textarea></label>
+        <button class="boton boton-claro" type="submit">Enviar</button>
+        <p class="formulario-estado" id="estadoFormulario" role="status"></p>
+      </form>
+    </div>
+    <div class="contenedor pie-legal">
+      <span>© <span id="anio"></span> Zalamero</span>
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+      <a href="#">Condiciones de venta</a>
+    </div>
+  </footer>
+
+  <!-- ============ CARRITO (panel lateral) ============ -->
+  <div class="carrito" id="carrito" aria-hidden="true">
+    <div class="carrito-fondo" data-cerrar></div>
+    <aside class="carrito-panel" role="dialog" aria-modal="true" aria-labelledby="carritoTitulo">
+      <div class="carrito-cabecera">
+        <h3 id="carritoTitulo">Tu carrito</h3>
+        <button class="carrito-cerrar" data-cerrar aria-label="Cerrar">×</button>
+      </div>
+      <div class="carrito-lineas" id="lineas"></div>
+      <div class="carrito-total"><span>Total</span><span id="total">0,00 €</span></div>
+      <button class="boton boton-ancho" id="pagar">Finalizar compra</button>
+      <p class="carrito-mensaje" id="mensajeCarrito" role="status"></p>
+    </aside>
+  </div>
+
+  <!-- Adorno reutilizable (versión simplificada del sello; cámbialo por el SVG real del cliente) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="adorno" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="3">
+        <circle cx="100" cy="52" r="40"/><circle cx="100" cy="148" r="40"/>
+        <circle cx="52" cy="100" r="40"/><circle cx="148" cy="100" r="40"/>
+      </g>
+      <text x="100" y="122" text-anchor="middle" font-family="Italiana, serif" font-size="68" fill="currentColor">Z</text>
+    </symbol>
+  </svg>
+
+  <script src="js/tienda.js"></script>
+</body>
+</html>
