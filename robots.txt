@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://crispimkie.github.io/zalamero/sitemap.xml
